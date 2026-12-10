@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Responsive Design | W3.CSS Architect Analysis</title>
+  <meta name="description" content="IT 3203 class project: an HTML/CSS analysis of the W3.CSS Architect template.">
+  <!-- The single stylesheet for the whole site -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- The single script for the whole site (menu button + quiz); defer = run after the HTML is parsed -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Skip link: lets keyboard and screen-reader users jump past the menu -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- Main menu: identical on every page; aria-current marks the open page.
+       On screens under 960px the menu folds behind the "Menu" button (see script.js). -->
+  <header class="site-header">
+    <p class="brand"><a href="index.html">W3.CSS Architect Analysis</a></p>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main menu">
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="html-structure.html">HTML Structure</a></li>
+        <li><a href="css-layout.html">CSS &amp; Layout</a></li>
+        <li><a href="responsive-design.html" aria-current="page">Responsive Design</a></li>
+        <li><a href="key-concepts.html">Key Concepts</a></li>
+        <li><a href="references.html">References</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main" class="panel">
+    <h1>Topic 3: Responsive and Mobile Design</h1>
+    <p class="subtitle">How the Architect template adapts to phones, and how this site was rebuilt to follow the same best practices</p>
+
+    <!-- In-page table of contents: short jump links help on long pages and small screens -->
+    <nav class="on-this-page" aria-labelledby="otp">
+      <h2 id="otp">On this page</h2>
+      <ul>
+        <li><a href="#what">What responsive design means</a></li>
+        <li><a href="#w3css">How W3.CSS handles screen sizes</a></li>
+        <li><a href="#template">The template at three screen widths</a></li>
+        <li><a href="#checklist">Mobile-friendly checklist for the template</a></li>
+        <li><a href="#this-site">Applying the practices to this site</a></li>
+        <li><a href="#conclusion">Conclusion</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="what">What Responsive Design Means</h2>
+    <p>Ethan Marcotte introduced the term "responsive web design" in 2010. He described it as three ingredients used together: a <strong>fluid grid</strong> sized in relative units, <strong>flexible images</strong> that scale inside their containers, and <strong>media queries</strong> that change the layout when the screen crosses a chosen width, called a <em>breakpoint</em> (Marcotte, 2010). The goal is one HTML document that works on every screen, instead of a separate "mobile site."</p>
+    <p>Two more ideas complete the modern approach:</p>
+    <ul>
+      <li><strong>The viewport meta tag.</strong> Without <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>, phone browsers pretend the screen is about 980 px wide and shrink the whole page, so media queries never fire (LePage &amp; Andrew, web.dev; MDN, "Viewport meta tag").</li>
+      <li><strong>Mobile first.</strong> Write the base CSS for the smallest screen, then use <code>min-width</code> media queries to add columns and spacing as space grows. Phones download and apply the simplest rules, and every enhancement is opt-in (web.dev, "Responsive web design basics").</li>
+    </ul>
+    <p>Mobile design also adds requirements that are not about width. Touch targets must be large enough for a finger, text must be readable without zooming, and content must <em>reflow</em> into one column at 320 CSS pixels without sideways scrolling. WCAG 2.2 makes these testable: Success Criterion 1.4.10 (Reflow) and 2.5.8 (Target Size, Minimum: at least 24 by 24 CSS pixels).</p>
+
+    <h2 id="w3css">How W3.CSS Handles Screen Sizes</h2>
+    <p>W3.CSS is a responsive framework, so the template inherits its breakpoints. The framework sorts every screen into one of three classes:</p>
+    <!-- class="stack": on phones each row becomes a card; data-label gives each cell its column name -->
+    <div class="table-wrap">
+      <table class="stack">
+        <caption>W3.CSS screen classes (W3Schools, "W3.CSS Responsive")</caption>
+        <thead><tr><th>Screen class</th><th>Width</th><th>Grid column prefix</th><th>Hide class</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Screen class">Small (phones)</td><td data-label="Width">600 px and below</td><td data-label="Grid column prefix"><code>s1</code> to <code>s12</code></td><td data-label="Hide class"><code>w3-hide-small</code></td></tr>
+          <tr><td data-label="Screen class">Medium (tablets)</td><td data-label="Width">601 to 992 px</td><td data-label="Grid column prefix"><code>m1</code> to <code>m12</code></td><td data-label="Hide class"><code>w3-hide-medium</code></td></tr>
+          <tr><td data-label="Screen class">Large (laptops, desktops)</td><td data-label="Width">993 px and above</td><td data-label="Grid column prefix"><code>l1</code> to <code>l12</code></td><td data-label="Hide class"><code>w3-hide-large</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The template uses two different strategies from this toolbox:</p>
+    <ol>
+      <li><strong>Intrinsic layout (no breakpoint).</strong> The project and team galleries use <code>repeat(auto-fit, minmax(300px, 1fr))</code>. The browser decides the number of columns from the available width, so the grid adapts smoothly from one to four columns (see <a href="css-layout.html#grid">CSS &amp; Layout</a>).</li>
+      <li><strong>Breakpoint visibility.</strong> The navigation links carry <code>w3-hide-small</code>, so W3.CSS's own media query sets them to <code>display:none</code> at 600 px and below.</li>
+    </ol>
+    <p>The first strategy is a best practice: content decides the layout, and no width is hard-coded. The second is the template's biggest mobile weakness, because hiding a menu removes the only way to move between sections. The links are not moved into a phone menu; they are simply gone.</p>
+
+    <h2 id="template">The Template at Three Screen Widths</h2>
+    <p>Using the template's grid formula and W3.CSS breakpoints, I predicted how the page behaves on three common device widths. The column counts use the calculation on the <a href="css-layout.html#grid">CSS &amp; Layout</a> page.</p>
+    <div class="table-wrap">
+      <table class="stack">
+        <caption>Predicted behavior of the Architect template (my analysis)</caption>
+        <thead><tr><th>Device (width)</th><th>Navigation</th><th>Project grid</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Device (width)">Phone (375 px)</td><td data-label="Navigation">Links hidden; only the "BR Architects" brand shows</td><td data-label="Project grid">1 column</td></tr>
+          <tr><td data-label="Device (width)">Tablet (768 px)</td><td data-label="Navigation">Links visible in the fixed bar</td><td data-label="Project grid">2 columns</td></tr>
+          <tr><td data-label="Device (width)">Desktop (1280 px)</td><td data-label="Navigation">Links visible, right-aligned</td><td data-label="Project grid">4 columns</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The contact form keeps the same structure at every width. On a phone, its placeholder-only fields are a bigger problem: the placeholder text vanishes as soon as the user starts typing, so on a small screen with the keyboard open the user can lose track of which field they are in.</p>
+    <p>The fixed navigation bar (<code>w3-top</code>) also costs vertical space on a phone in landscape, where the screen may be only about 350 px tall. A bar that stays on screen is helpful on desktop but takes a larger share of a small screen.</p>
+
+    <h2 id="checklist">Mobile-Friendly Checklist for the Template</h2>
+    <p>I scored the template against the mobile best practices from web.dev and WCAG 2.2.</p>
+    <div class="table-wrap">
+      <table class="stack">
+        <caption>Mobile best practices applied to the Architect template</caption>
+        <thead><tr><th>Best practice</th><th>Template</th><th>Evidence</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Best practice">Viewport meta tag</td><td data-label="Template">Met</td><td data-label="Evidence"><code>width=device-width, initial-scale=1</code> in the head</td></tr>
+          <tr><td data-label="Best practice">Fluid, intrinsic layout</td><td data-label="Template">Met</td><td data-label="Evidence">auto-fit grid needs no fixed widths</td></tr>
+          <tr><td data-label="Best practice">Content reflows at 320 px</td><td data-label="Template">Likely met</td><td data-label="Evidence">The grid drops to one column below about 648 px (my prediction, still to be confirmed on a 320 px screen)</td></tr>
+          <tr><td data-label="Best practice">Navigation available on every screen</td><td data-label="Template">Not met</td><td data-label="Evidence"><code>w3-hide-small</code> removes the menu with no replacement</td></tr>
+          <tr><td data-label="Best practice">Labelled, touch-friendly form fields</td><td data-label="Template">Partly met</td><td data-label="Evidence">Fields are full width, but use placeholders instead of labels</td></tr>
+          <tr><td data-label="Best practice">Fast loading (few requests)</td><td data-label="Template">Met</td><td data-label="Evidence">One stylesheet, no JavaScript, no web fonts</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <p><strong>Verdict:</strong> the template is responsive in layout but not fully mobile friendly. Its grid adapts well, but a phone user cannot navigate and the form is harder to fill in. Both problems are fixable with a few lines of HTML and CSS.</p>
+    </div>
+
+    <h2 id="this-site">Applying the Practices to This Site</h2>
+    <p>For this milestone I rebuilt this website to fix the same problems I found in the template. Everything lives in one stylesheet (<code>styles.css</code>) and one script (<code>script.js</code>).</p>
+    <figure>
+      <!-- Responsive image: srcset offers two resolutions and sizes tells the browser
+           how wide the image will display, so phones download the smaller file. -->
+      <img src="images/site-widths-800.png"
+           srcset="images/site-widths-800.png 800w, images/site-widths-1600.png 1600w"
+           sizes="(min-width: 1000px) 920px, 100vw"
+           width="800" height="450" loading="lazy"
+           alt="This site's Key Concepts page at three widths: a phone with a Menu button and one column of cards, a tablet with two columns, and a desktop with a full horizontal menu and three columns">
+      <figcaption>Figure 1. The Key Concepts page at 375 px (phone), 768 px (tablet), and 1280 px (desktop).</figcaption>
+    </figure>
+
+    <h3>1. Mobile-first media queries at two breakpoints</h3>
+    <p>The base CSS is the phone layout. Two <code>min-width</code> queries add layout at 600 px (tablet) and 960 px (desktop).</p>
+<pre><code>/* base rules = phone */
+.cards { grid-template-columns: 1fr; }
+@media (min-width: 600px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .cards { grid-template-columns: repeat(3, 1fr); } }</code></pre>
+
+    <h3>2. A menu that collapses instead of disappearing</h3>
+    <p>Below 960 px the menu folds behind a "Menu" button. The button uses <code>aria-expanded</code> so screen readers announce whether the menu is open, and the Escape key closes it. If JavaScript fails, the menu simply stays open (progressive enhancement), so navigation is never lost.</p>
+
+    <h3>3. Tables and images that fit any width</h3>
+    <ul>
+      <li>Images use <code>max-width:100%; height:auto</code>, plus <code>width</code> and <code>height</code> attributes so the page does not jump while they load. Figure 1 uses <code>srcset</code> and <code>sizes</code>.</li>
+      <li>On phones, multi-column tables turn each row into a card. Each cell shows its column name from a <code>data-label</code> attribute, and a <code>.table-wrap</code> box scrolls sideways if a table is still too wide.</li>
+    </ul>
+
+    <h3>4. A touch-friendly quiz form</h3>
+    <ul>
+      <li>Every answer row is at least 44 px tall, and the whole row is the tap target, well above the WCAG 2.2 minimum of 24 px.</li>
+      <li>Text inputs use a 16 px font, which stops iOS Safari from zooming in when a field gets focus. Autocorrect and auto-capitalization are turned off for the short answers.</li>
+      <li>On phones the Submit and Reset buttons stack at full width. The sticky timer reads the real header height from JavaScript, so it never hides under the menu bar.</li>
+    </ul>
+
+    <h2 id="conclusion">Conclusion</h2>
+    <p>The Architect template shows that a responsive layout and a mobile-friendly site are not the same thing. Its intrinsic grid is a good example of modern CSS, but hiding navigation and relying on placeholders make the page harder to use on the devices most people browse with. A mobile-first stylesheet, a collapsible menu, labelled form fields, and adequately sized touch targets close that gap without any framework.</p>
+  </main>
+  <!-- Required class-project note -->
+  <footer class="site-footer">
+    <p>This website is a class project for IT 3203 (Fall 2026). Class website:
+    <a href="https://ksuweb.github.io/IT3203/">https://ksuweb.github.io/IT3203/</a></p>
+  </footer>
+</body>
+</html>

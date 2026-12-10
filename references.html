@@ -7,37 +7,84 @@
   <meta name="description" content="IT 3203 class project: an HTML/CSS analysis of the W3.CSS Architect template.">
   <!-- The single stylesheet for the whole site -->
   <link rel="stylesheet" href="styles.css">
+  <!-- The single script for the whole site (menu button + quiz); defer = run after the HTML is parsed -->
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- Main menu: identical on every page; aria-current marks the open page -->
+  <!-- Skip link: lets keyboard and screen-reader users jump past the menu -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- Main menu: identical on every page; aria-current marks the open page.
+       On screens under 960px the menu folds behind the "Menu" button (see script.js). -->
   <header class="site-header">
-    <p class="brand">W3.CSS Architect Analysis</p>
-    <nav aria-label="Main menu"><ul class="menu">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="html-structure.html">HTML Structure</a></li>
-      <li><a href="css-layout.html">CSS &amp; Layout</a></li>
-      <li><a href="key-concepts.html">Key Concepts</a></li>
-      <li><a href="references.html" aria-current="page">References</a></li>
-      <li><a href="quiz.html">Quiz</a></li>
-      <li><a href="about.html">About</a></li>
-    </ul></nav>
+    <p class="brand"><a href="index.html">W3.CSS Architect Analysis</a></p>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main menu">
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="html-structure.html">HTML Structure</a></li>
+        <li><a href="css-layout.html">CSS &amp; Layout</a></li>
+        <li><a href="responsive-design.html">Responsive Design</a></li>
+        <li><a href="key-concepts.html">Key Concepts</a></li>
+        <li><a href="references.html" aria-current="page">References</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
   </header>
-  <main class="panel">
+  <main id="main" class="panel">
     <h1>References and Resources</h1>
-    <h2>Sources (accessed October 11, 2026)</h2>
+    <p>Sources are grouped by topic. Primary sources were accessed October 11, 2026; the responsive-design and accessibility sources were accessed December 2026.</p>
+
+    <h2>Primary Sources: the Template and Framework</h2>
     <ul>
       <li>W3Schools. <a href="https://www.w3schools.com/w3css/w3css_templates.asp">W3.CSS website templates</a>.</li>
       <li>W3Schools. <a href="https://www.w3schools.com/w3css/w3css_web_tmp_architect.asp">How to create an Architect web page</a>.</li>
       <li>W3Schools. <a href="https://www.w3schools.com/w3css/tryweb_architect_full.htm">Architect template demo</a>.</li>
       <li>W3Schools. <a href="https://www.w3schools.com/w3css/6/w3.css">W3.CSS 6.00 Beta stylesheet</a>.</li>
+      <li>W3Schools. <a href="https://www.w3schools.com/w3css/w3css_responsive.asp">W3.CSS Responsive</a> (screen classes and the s/m/l grid).</li>
     </ul>
+
+    <h2>Responsive and Mobile Design</h2>
+    <ul>
+      <li>Marcotte, E. (2010, May 25). <a href="https://alistapart.com/article/responsive-web-design/">Responsive web design</a>. <em>A List Apart</em>. The article that named the technique.</li>
+      <li>LePage, P., &amp; Andrew, R. <a href="https://web.dev/articles/responsive-web-design-basics">Responsive web design basics</a>. web.dev (Google).</li>
+      <li>Google. <a href="https://web.dev/learn/design/">Learn Responsive Design</a> (course). web.dev.</li>
+      <li>MDN Web Docs. <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design">Responsive design</a>.</li>
+      <li>MDN Web Docs. <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Media_queries">Beginner's guide to media queries</a>.</li>
+      <li>MDN Web Docs. <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Viewport_meta_tag">Viewport meta tag</a>.</li>
+      <li>MDN Web Docs. <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Responsive_images">Responsive images</a> (<code>srcset</code> and <code>sizes</code>).</li>
+    </ul>
+
+    <h2>CSS Layout and the Cascade</h2>
+    <ul>
+      <li>MDN Web Docs. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox">Basic concepts of flexbox</a>.</li>
+      <li>MDN Web Docs. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout">CSS grid layout</a>.</li>
+      <li>MDN Web Docs. <a href="https://developer.mozilla.org/en-US/docs/Web/CSS/Specificity">Specificity</a>.</li>
+    </ul>
+
+    <h2>Accessibility Standards</h2>
+    <ul>
+      <li>W3C Web Accessibility Initiative. <a href="https://www.w3.org/WAI/standards-guidelines/wcag/">WCAG 2 overview</a>.</li>
+      <li>W3C. <a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow">Understanding Success Criterion 1.4.10: Reflow</a>.</li>
+      <li>W3C. <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum">Understanding Success Criterion 2.5.8: Target Size (Minimum)</a>.</li>
+      <li>MDN Web Docs. <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/label">The label element</a>.</li>
+    </ul>
+
+    <h2>Testing Tools</h2>
+    <ul>
+      <li><a href="https://validator.w3.org/">W3C Markup Validation Service</a>: checks the HTML of each page.</li>
+      <li><a href="https://jigsaw.w3.org/css-validator/">W3C CSS Validation Service</a>: checks <code>styles.css</code>.</li>
+      <li><a href="https://developer.chrome.com/docs/lighthouse/">Lighthouse documentation</a>: performance, accessibility, and best-practice audits.</li>
+      <li><a href="https://developer.chrome.com/docs/devtools/device-mode">Chrome DevTools device mode</a>: simulates phone and tablet screens.</li>
+    </ul>
+
     <h2>Good Learning Resources</h2>
     <ul>
       <li><a href="https://www.w3schools.com/w3css/default.asp">W3.CSS tutorial</a></li>
-      <li><a href="https://developer.mozilla.org">MDN Web Docs</a> (search for CSS grid layout, flexbox, and cascade)</li>
-      <li><a href="https://validator.w3.org/">W3C Markup Validation Service</a></li>
-      <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/">WCAG overview</a></li>
-      <li><a href="https://developer.chrome.com/docs/lighthouse/">Lighthouse documentation</a></li>
+      <li><a href="https://developer.mozilla.org">MDN Web Docs</a></li>
+      <li><a href="https://www.w3schools.com/css/css_rwd_intro.asp">W3Schools responsive web design tutorial</a></li>
     </ul>
   </main>
   <!-- Required class-project note -->

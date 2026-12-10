@@ -7,60 +7,139 @@
   <meta name="description" content="IT 3203 class project: an HTML/CSS analysis of the W3.CSS Architect template.">
   <!-- The single stylesheet for the whole site -->
   <link rel="stylesheet" href="styles.css">
+  <!-- The single script for the whole site (menu button + quiz); defer = run after the HTML is parsed -->
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- Main menu: identical on every page; aria-current marks the open page -->
+  <!-- Skip link: lets keyboard and screen-reader users jump past the menu -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- Main menu: identical on every page; aria-current marks the open page.
+       On screens under 960px the menu folds behind the "Menu" button (see script.js). -->
   <header class="site-header">
-    <p class="brand">W3.CSS Architect Analysis</p>
-    <nav aria-label="Main menu"><ul class="menu">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="html-structure.html">HTML Structure</a></li>
-      <li><a href="css-layout.html" aria-current="page">CSS &amp; Layout</a></li>
-      <li><a href="key-concepts.html">Key Concepts</a></li>
-      <li><a href="references.html">References</a></li>
-      <li><a href="quiz.html">Quiz</a></li>
-      <li><a href="about.html">About</a></li>
-    </ul></nav>
+    <p class="brand"><a href="index.html">W3.CSS Architect Analysis</a></p>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main menu">
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="html-structure.html">HTML Structure</a></li>
+        <li><a href="css-layout.html" aria-current="page">CSS &amp; Layout</a></li>
+        <li><a href="responsive-design.html">Responsive Design</a></li>
+        <li><a href="key-concepts.html">Key Concepts</a></li>
+        <li><a href="references.html">References</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
   </header>
-  <main class="panel">
+  <main id="main" class="panel">
     <h1>Topic 2: CSS Architecture and Responsive Layout</h1>
-    <h2>A Utility-Class Model</h2>
+    <p class="subtitle">How utility classes, the cascade, Flexbox, and Grid build the template's look and layout</p>
+
+    <!-- In-page table of contents -->
+    <nav class="on-this-page" aria-labelledby="otp">
+      <h2 id="otp">On this page</h2>
+      <ul>
+        <li><a href="#utility">A utility-class model</a></li>
+        <li><a href="#cascade">Selectors and the cascade</a></li>
+        <li><a href="#map">Layout map</a></li>
+        <li><a href="#flex">Flexbox in the navigation bar</a></li>
+        <li><a href="#grid">The grid: auto-fit with minmax</a></li>
+        <li><a href="#tradeoffs">Trade-offs of the utility approach</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="utility">A Utility-Class Model</h2>
     <p>The template has no style block and no stylesheet of its own. Appearance comes from W3.CSS classes plus 14 inline style attributes. The navigation bar alone carries six classes.</p>
-    <table>
-      <caption>Decoding the navigation bar classes (w3.css 6)</caption>
-      <thead><tr><th>Class</th><th>Declaration</th><th>Effect</th></tr></thead>
-      <tbody>
-        <tr><td><code>w3-flex</code></td><td>display:flex</td><td>Brand and links sit in one row</td></tr>
-        <tr><td><code>w3-top</code></td><td>position:fixed; top:0</td><td>Bar stays at the top</td></tr>
-        <tr><td><code>w3-wide</code></td><td>letter-spacing:4px</td><td>Widely spaced letters</td></tr>
-        <tr><td><code>w3-padding</code></td><td>padding:8px 16px</td><td>Space inside the bar</td></tr>
-        <tr><td><code>w3-card</code></td><td>box-shadow</td><td>Soft shadow under the bar</td></tr>
-      </tbody>
-    </table>
-    <h2>Selectors and the Cascade</h2>
+    <!-- class="stack": on phones each row becomes a card; data-label gives each cell its column name -->
+    <div class="table-wrap">
+      <table class="stack">
+        <caption>Decoding the navigation bar classes (w3.css 6)</caption>
+        <thead><tr><th>Class</th><th>Declaration</th><th>Effect</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Class"><code>w3-flex</code></td><td data-label="Declaration">display:flex</td><td data-label="Effect">Brand and links sit in one row</td></tr>
+          <tr><td data-label="Class"><code>w3-top</code></td><td data-label="Declaration">position:fixed; top:0</td><td data-label="Effect">Bar stays at the top</td></tr>
+          <tr><td data-label="Class"><code>w3-wide</code></td><td data-label="Declaration">letter-spacing:4px</td><td data-label="Effect">Widely spaced letters</td></tr>
+          <tr><td data-label="Class"><code>w3-padding</code></td><td data-label="Declaration">padding:8px 16px</td><td data-label="Effect">Space inside the bar</td></tr>
+          <tr><td data-label="Class"><code>w3-card</code></td><td data-label="Declaration">box-shadow</td><td data-label="Effect">Soft shadow under the bar</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Each class does exactly one job, and the look of an element is the sum of its classes. This is the same idea used by modern frameworks such as Tailwind CSS. The benefit is speed: a developer can style a page without writing CSS. The cost is that the HTML carries the design, so changing the look of every navigation bar means editing every page.</p>
+
+    <h2 id="cascade">Selectors and the Cascade</h2>
+    <p>W3.CSS uses a wide range of selector types:</p>
     <ul>
       <li><strong>Element:</strong> <code>h1{font-size:36px}</code></li>
       <li><strong>Universal:</strong> <code>*,*:before,*:after{box-sizing:inherit}</code></li>
       <li><strong>Class, descendant, and pseudo-class:</strong> <code>.w3-striped tbody tr:nth-child(even)</code></li>
     </ul>
-    <p>W3.CSS 6 marks many utilities <code>!important</code>, so an inline style cannot beat <code>.w3-padding</code> but can beat <code>.w3-content</code>.</p>
-    <h2>Layout Map</h2>
-    <img src="images/layout-map.svg" alt="Diagram of the template: a flex navigation bar on top, a hero, a grid of four project cards, and a contact form" width="600" height="300">
-    <h2>The Grid: auto-fit with minmax</h2>
+    <p>When two rules set the same property, the browser picks a winner in a fixed order: first <em>importance</em> (<code>!important</code> beats normal declarations), then <em>origin and layers</em>, then <em>specificity</em>, and finally <em>source order</em>, where the later rule wins (MDN, "Specificity"). Inline styles beat any selector, but they lose to an <code>!important</code> rule in the stylesheet.</p>
+    <div class="table-wrap">
+      <table class="stack">
+        <caption>Specificity of the selectors above (ID - class - element)</caption>
+        <thead><tr><th>Selector</th><th>Specificity</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Selector"><code>*</code></td><td data-label="Specificity">0-0-0</td><td data-label="Why">The universal selector adds nothing</td></tr>
+          <tr><td data-label="Selector"><code>h1</code></td><td data-label="Specificity">0-0-1</td><td data-label="Why">One element</td></tr>
+          <tr><td data-label="Selector"><code>.w3-padding</code></td><td data-label="Specificity">0-1-0</td><td data-label="Why">One class</td></tr>
+          <tr><td data-label="Selector"><code>.w3-striped tbody tr:nth-child(even)</code></td><td data-label="Specificity">0-2-2</td><td data-label="Why">One class + one pseudo-class; two elements</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>W3.CSS 6 marks many utilities <code>!important</code>, so an inline style cannot beat <code>.w3-padding</code> but can beat <code>.w3-content</code>. This explains why the template still needs inline styles: they are the only way to adjust the classes that are <em>not</em> marked important without writing a stylesheet.</p>
+
+    <h2 id="map">Layout Map</h2>
+    <!-- figure + figcaption: the image and its caption stay together at every width -->
+    <figure class="split">
+      <img src="images/layout-map.svg" alt="Diagram of the template: a flex navigation bar on top, a hero, a grid of four project cards, and a contact form" width="600" height="300">
+      <figcaption>Figure 1. The template uses three layout techniques from top to bottom: Flexbox for the bar, absolute positioning for the hero text, and Grid for the galleries. The contact form, map, and footer use normal document flow.</figcaption>
+    </figure>
+
+    <h2 id="flex">Flexbox in the Navigation Bar</h2>
+    <p>Flexbox is one-dimensional: it lines items up along a single <em>main axis</em> (a row by default) and lets them grow, shrink, and space themselves out (MDN, "Basic concepts of flexbox"). The navigation bar is a good fit, because the brand and the links form one row. Without Flexbox the same layout needs floats and a "clearfix," which is how W3.CSS's older <code>w3-bar</code> class works.</p>
+    <p>The weakness is what happens when the row runs out of space. Unless <code>flex-wrap:wrap</code> is set, flex items shrink and then overflow. The template avoids this on phones by hiding the links, which trades an overflow problem for a navigation problem (see <a href="responsive-design.html#template">Responsive Design</a>).</p>
+
+    <h2 id="grid">The Grid: auto-fit with minmax</h2>
 <pre><code>grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
 gap: 16px;</code></pre>
-    <p>The browser fits as many 300 px columns as it can, so no media queries are needed.</p>
-    <table>
-      <caption>Predicted columns for the four project cards (my calculation)</caption>
-      <thead><tr><th>Browser width</th><th>Columns</th></tr></thead>
-      <tbody>
-        <tr><td>Below about 648 px</td><td>1</td></tr>
-        <tr><td>About 648 to 963 px</td><td>2</td></tr>
-        <tr><td>About 964 to 1279 px</td><td>3</td></tr>
-        <tr><td>1280 px and wider</td><td>4</td></tr>
-      </tbody>
-    </table>
-    <p><strong>Weakness:</strong> the <code>w3-hide-small</code> class hides the whole menu at 600 px and below, with no replacement. A <code>details</code> and <code>summary</code> menu would fix this without JavaScript. (This site avoids the problem by letting its menu wrap.)</p>
+    <p>The browser fits as many 300 px columns as it can, so no media queries are needed. <code>minmax(300px, 1fr)</code> says a column is never narrower than 300 px but may grow to share the leftover space equally, and <code>auto-fit</code> collapses empty tracks so the cards stretch to fill the row.</p>
+    <p>To predict the column count, I used this formula, where <em>n</em> is the number of columns and 32 px is the horizontal padding around the grid:</p>
+<pre><code>width needed = n x 300 + (n - 1) x 16 + 32
+n = 2:  600 + 16 + 32 =  648 px
+n = 3:  900 + 32 + 32 =  964 px
+n = 4: 1200 + 48 + 32 = 1280 px</code></pre>
+    <div class="table-wrap">
+      <table>
+        <caption>Predicted columns for the four project cards (my calculation)</caption>
+        <thead><tr><th>Browser width</th><th>Columns</th></tr></thead>
+        <tbody>
+          <tr><td>Below about 648 px</td><td>1</td></tr>
+          <tr><td>About 648 to 963 px</td><td>2</td></tr>
+          <tr><td>About 964 to 1279 px</td><td>3</td></tr>
+          <tr><td>1280 px and wider</td><td>4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>One side effect: with four cards, a width between 964 and 1279 px gives three columns, so the fourth card sits alone on a second row at full width. A layout with a fixed column count per breakpoint (1, 2, then 4) would avoid that orphan card, at the cost of two media queries.</p>
+    <p><strong>Weakness:</strong> the <code>w3-hide-small</code> class hides the whole menu at 600 px and below, with no replacement. A <code>details</code> and <code>summary</code> menu would fix this without JavaScript. (This site avoids the problem with a collapsible "Menu" button.)</p>
+
+    <h2 id="tradeoffs">Trade-offs of the Utility Approach</h2>
+    <div class="table-wrap">
+      <table class="stack">
+        <caption>Utility classes versus a custom stylesheet (my assessment)</caption>
+        <thead><tr><th>Factor</th><th>W3.CSS utility classes</th><th>Custom stylesheet</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Factor">Speed to build</td><td data-label="W3.CSS utility classes">Fast: no CSS to write</td><td data-label="Custom stylesheet">Slower at first</td></tr>
+          <tr><td data-label="Factor">Consistency</td><td data-label="W3.CSS utility classes">Good: fixed spacing and colour scale</td><td data-label="Custom stylesheet">Depends on the author</td></tr>
+          <tr><td data-label="Factor">Site-wide changes</td><td data-label="W3.CSS utility classes">Hard: classes repeat in every page</td><td data-label="Custom stylesheet">Easy: edit one rule</td></tr>
+          <tr><td data-label="Factor">File size</td><td data-label="W3.CSS utility classes">Loads the whole framework, used or not</td><td data-label="Custom stylesheet">Only the rules you need</td></tr>
+          <tr><td data-label="Factor">Overriding styles</td><td data-label="W3.CSS utility classes">Hard because of <code>!important</code></td><td data-label="Custom stylesheet">Normal cascade</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>For a one-page template meant to be copied and adapted, the utility approach is a reasonable choice. For a multi-page site like this one, a single custom stylesheet with semantic class names was easier to keep consistent, which is why this website does not use W3.CSS.</p>
   </main>
   <!-- Required class-project note -->
   <footer class="site-footer">
