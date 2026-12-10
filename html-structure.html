@@ -1,4 +1,3 @@
-ml structure · HTML
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,47 +7,123 @@ ml structure · HTML
   <meta name="description" content="IT 3203 class project: an HTML/CSS analysis of the W3.CSS Architect template.">
   <!-- The single stylesheet for the whole site -->
   <link rel="stylesheet" href="styles.css">
+  <!-- The single script for the whole site (menu button + quiz); defer = run after the HTML is parsed -->
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- Main menu: identical on every page; aria-current marks the open page -->
+  <!-- Skip link: lets keyboard and screen-reader users jump past the menu -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- Main menu: identical on every page; aria-current marks the open page.
+       On screens under 960px the menu folds behind the "Menu" button (see script.js). -->
   <header class="site-header">
-    <p class="brand">W3.CSS Architect Analysis</p>
-    <nav aria-label="Main menu"><ul class="menu">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="html-structure.html" aria-current="page">HTML Structure</a></li>
-      <li><a href="css-layout.html">CSS &amp; Layout</a></li>
-      <li><a href="key-concepts.html">Key Concepts</a></li>
-      <li><a href="references.html">References</a></li>
-      <li><a href="quiz.html">Quiz</a></li>
-      <li><a href="about.html">About</a></li>
-    </ul></nav>
+    <p class="brand"><a href="index.html">W3.CSS Architect Analysis</a></p>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main menu">
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="html-structure.html" aria-current="page">HTML Structure</a></li>
+        <li><a href="css-layout.html">CSS &amp; Layout</a></li>
+        <li><a href="responsive-design.html">Responsive Design</a></li>
+        <li><a href="key-concepts.html">Key Concepts</a></li>
+        <li><a href="references.html">References</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
   </header>
-  <main class="panel">
+  <main id="main" class="panel">
     <h1>Topic 1: HTML5 Structure</h1>
-    <h2>The Document Skeleton</h2>
+    <p class="subtitle">How the Architect template organizes its content, and where the markup could be better</p>
+
+    <!-- In-page table of contents -->
+    <nav class="on-this-page" aria-labelledby="otp">
+      <h2 id="otp">On this page</h2>
+      <ul>
+        <li><a href="#skeleton">The document skeleton</a></li>
+        <li><a href="#semantic">Semantic elements the template uses</a></li>
+        <li><a href="#why">Why semantic structure matters</a></li>
+        <li><a href="#form">Headings and the contact form</a></li>
+        <li><a href="#a11y">Accessibility review</a></li>
+        <li><a href="#improve">Proposed improvements</a></li>
+      </ul>
+    </nav>
+
+    <h2 id="skeleton">The Document Skeleton</h2>
     <p>The head of the template declares UTF-8 and a viewport meta tag, and links one external stylesheet, <code>w3.css</code> version 6. The source shown in the Try-it editor starts with the <code>html</code> tag, so it has no DOCTYPE, no <code>lang</code> attribute, and a generic title ("W3.CSS Template").</p>
-    <h2>Semantic Elements the Template Uses</h2>
-    <table>
-      <caption>Semantic elements in the template and my assessment</caption>
-      <thead><tr><th>Element</th><th>Where it appears</th><th>Assessment</th></tr></thead>
-      <tbody>
-        <tr><td><code>header#home</code></td><td>Hero photo with the h1 "BR Architects"</td><td>Correct: introductory banner and link target</td></tr>
-        <tr><td><code>nav</code></td><td>Projects, About, Contact links</td><td>Correct, but the brand link sits outside it</td></tr>
-        <tr><td><code>section</code> (x3)</td><td>Projects, About, Contact</td><td>Correct: each opens with an h2 and has an id</td></tr>
-        <tr><td><code>form</code></td><td>Contact form</td><td>Valid, but fields have no labels</td></tr>
-        <tr><td><code>footer</code></td><td>"Powered by w3.css" credit</td><td>Correct</td></tr>
-        <tr><td><code>main</code></td><td>Not present</td><td>Missing landmark</td></tr>
-      </tbody>
-    </table>
-    <h2>Headings and the Contact Form</h2>
+    <p>Each of these omissions has a concrete cost:</p>
+    <ul>
+      <li><strong>No DOCTYPE</strong> puts the browser in "quirks mode," where some box-model and table rules follow old, non-standard behavior. Layout bugs can then appear in one browser and not another.</li>
+      <li><strong>No <code>lang</code></strong> means screen readers must guess the pronunciation rules, and browsers cannot offer the right translation or hyphenation (WCAG 2.2, Success Criterion 3.1.1).</li>
+      <li><strong>A generic title</strong> is what appears in the browser tab, bookmarks, and search results, so it does not tell users which page they are on (WCAG 2.2, Success Criterion 2.4.2).</li>
+    </ul>
+
+    <h2 id="semantic">Semantic Elements the Template Uses</h2>
+    <!-- class="stack": on phones each row becomes a card; data-label gives each cell its column name -->
+    <div class="table-wrap">
+      <table class="stack">
+        <caption>Semantic elements in the template and my assessment</caption>
+        <thead><tr><th>Element</th><th>Where it appears</th><th>Assessment</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Element"><code>header#home</code></td><td data-label="Where it appears">Hero photo with the h1 "BR Architects"</td><td data-label="Assessment">Correct: introductory banner and link target</td></tr>
+          <tr><td data-label="Element"><code>nav</code></td><td data-label="Where it appears">Projects, About, Contact links</td><td data-label="Assessment">Correct, but the brand link sits outside it</td></tr>
+          <tr><td data-label="Element"><code>section</code> (x3)</td><td data-label="Where it appears">Projects, About, Contact</td><td data-label="Assessment">Correct: each opens with an h2 and has an id</td></tr>
+          <tr><td data-label="Element"><code>form</code></td><td data-label="Where it appears">Contact form</td><td data-label="Assessment">Valid, but fields have no labels</td></tr>
+          <tr><td data-label="Element"><code>footer</code></td><td data-label="Where it appears">"Powered by w3.css" credit</td><td data-label="Assessment">Correct</td></tr>
+          <tr><td data-label="Element"><code>main</code></td><td data-label="Where it appears">Not present</td><td data-label="Assessment">Missing landmark</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="why">Why Semantic Structure Matters</h2>
+    <p>A <code>div</code> and a <code>section</code> look the same on screen, so it is fair to ask why the choice matters. There are three practical reasons:</p>
+    <ol>
+      <li><strong>Assistive technology.</strong> Screen readers build a list of <em>landmarks</em> from <code>header</code>, <code>nav</code>, <code>main</code>, and <code>footer</code>, and users jump between them with a single key. Because the template has no <code>main</code>, a screen-reader user cannot jump straight to the content.</li>
+      <li><strong>Search engines and other software.</strong> Headings and sectioning elements give crawlers, reader modes, and translation tools an outline of the page.</li>
+      <li><strong>Maintainability.</strong> In a page styled almost entirely with utility classes, element names are the only thing that says what each block is <em>for</em>. A developer reading <code>&lt;nav class="w3-bar"&gt;</code> learns more than from <code>&lt;div class="w3-bar"&gt;</code>.</li>
+    </ol>
+
+    <h2 id="form">Headings and the Contact Form</h2>
     <ul>
       <li>The page has one h1, three h2 headings, and four h3 headings (team members); no level is skipped.</li>
       <li>All four form fields are <code>required</code>, so the browser validates the form without JavaScript.</li>
       <li>The inputs use placeholders instead of <code>label</code> elements, and the comment field is a single-line input instead of a <code>textarea</code>.</li>
     </ul>
-    <h2>Proposed Improvement</h2>
+    <p>Placeholders are a weak substitute for labels. They disappear as soon as the user types, they are usually low-contrast gray, and some screen readers do not announce them. On a phone the problem is worse: with the on-screen keyboard covering half the screen, the user may only see the field they are typing in, with nothing to say what it is for.</p>
+
+    <h2 id="a11y">Accessibility Review</h2>
+    <p>I mapped my structural findings to the WCAG 2.2 success criteria they affect.</p>
+    <div class="table-wrap">
+      <table class="stack">
+        <caption>Structural findings mapped to WCAG 2.2 (my assessment)</caption>
+        <thead><tr><th>Finding</th><th>WCAG 2.2 criterion</th><th>Severity</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Finding">No <code>lang</code> on <code>html</code></td><td data-label="WCAG 2.2 criterion">3.1.1 Language of Page (A)</td><td data-label="Severity">Fails, easy fix</td></tr>
+          <tr><td data-label="Finding">Generic page title</td><td data-label="WCAG 2.2 criterion">2.4.2 Page Titled (A)</td><td data-label="Severity">Weak: a title exists but does not describe the site</td></tr>
+          <tr><td data-label="Finding">Form fields without labels</td><td data-label="WCAG 2.2 criterion">1.3.1 Info and Relationships; 3.3.2 Labels or Instructions (A)</td><td data-label="Severity">Fails for screen-reader users</td></tr>
+          <tr><td data-label="Finding">No <code>main</code> landmark or skip link</td><td data-label="WCAG 2.2 criterion">2.4.1 Bypass Blocks (A)</td><td data-label="Severity">Partly met: headings help, but there is no direct jump</td></tr>
+          <tr><td data-label="Finding">Menu hidden on phones</td><td data-label="WCAG 2.2 criterion">1.4.10 Reflow (AA)</td><td data-label="Severity">Content is removed rather than reflowed</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2 id="improve">Proposed Improvements</h2>
+    <p>Four small changes fix every item in the table above. The first is a corrected skeleton:</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;BR Architects | Residential Design&lt;/title&gt;
+&lt;/head&gt;</code></pre>
+    <p>The second wraps the three sections in <code>&lt;main id="main"&gt;</code> and adds a skip link before the navigation bar. The third gives every field a visible label, as shown below. The fourth replaces the single-line comment input with a <code>textarea</code>.</p>
 <pre><code>&lt;label for="email"&gt;Email&lt;/label&gt;
-&lt;input id="email" type="email" name="Email" autocomplete="email" required&gt;</code></pre>
+&lt;input id="email" type="email" name="Email" autocomplete="email" required&gt;
+
+&lt;label for="comment"&gt;Comment&lt;/label&gt;
+&lt;textarea id="comment" name="Comment" rows="4" required&gt;&lt;/textarea&gt;</code></pre>
+    <p>The <code>type="email"</code> and <code>autocomplete</code> attributes also help on phones: the browser shows a keyboard with an @ key and can fill in the user's saved address.</p>
   </main>
   <!-- Required class-project note -->
   <footer class="site-footer">
