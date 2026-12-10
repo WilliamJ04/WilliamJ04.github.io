@@ -7,40 +7,62 @@
   <meta name="description" content="IT 3203 class project: an HTML/CSS analysis of the W3.CSS Architect template.">
   <!-- The single stylesheet for the whole site -->
   <link rel="stylesheet" href="styles.css">
+  <!-- The single script for the whole site (menu button + quiz); defer = run after the HTML is parsed -->
+  <script src="script.js" defer></script>
 </head>
 <body>
-  <!-- Main menu: identical on every page; aria-current marks the open page -->
+  <!-- Skip link: lets keyboard and screen-reader users jump past the menu -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <!-- Main menu: identical on every page; aria-current marks the open page.
+       On screens under 960px the menu folds behind the "Menu" button (see script.js). -->
   <header class="site-header">
-    <p class="brand">W3.CSS Architect Analysis</p>
-    <nav aria-label="Main menu"><ul class="menu">
-      <li><a href="index.html" aria-current="page">Home</a></li>
-      <li><a href="html-structure.html">HTML Structure</a></li>
-      <li><a href="css-layout.html">CSS &amp; Layout</a></li>
-      <li><a href="key-concepts.html">Key Concepts</a></li>
-      <li><a href="references.html">References</a></li>
-      <li><a href="quiz.html">Quiz</a></li>
-      <li><a href="about.html">About</a></li>
-    </ul></nav>
+    <p class="brand"><a href="index.html">W3.CSS Architect Analysis</a></p>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">
+      <span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main menu">
+      <ul class="menu">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="html-structure.html">HTML Structure</a></li>
+        <li><a href="css-layout.html">CSS &amp; Layout</a></li>
+        <li><a href="responsive-design.html">Responsive Design</a></li>
+        <li><a href="key-concepts.html">Key Concepts</a></li>
+        <li><a href="references.html">References</a></li>
+        <li><a href="quiz.html">Quiz</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
   </header>
-  <main class="panel">
+  <main id="main" class="panel">
     <h1>HTML/CSS Analysis of the W3.CSS "Architect" Template</h1>
-    <p class="subtitle">An analysis of HTML5 and CSS in a modern informational web page</p>
+    <p class="subtitle">An analysis of HTML5, CSS, and responsive design in a modern informational web page</p>
     <h2>Abstract</h2>
     <p>This site analyzes how HTML5 and CSS are used in the W3.CSS "Architect" template from W3Schools, a one-page site for a fictional firm called "BR Architects". The analysis comes from reading the template's source code and the W3.CSS 6 stylesheet, and from comparing both with how the page renders in a browser.</p>
     <p><strong>Key finding:</strong> the page uses Flexbox for the navigation bar, CSS Grid for the galleries, and absolute-position display classes for the hero, with no JavaScript, no web fonts, and no custom stylesheet. It uses semantic elements well, but it lacks a <code>main</code> element and a <code>lang</code> attribute, and its navigation disappears on phones.</p>
+    <p><strong>Responsive finding:</strong> the template's grid adapts to any width without a single media query, but the page is not fully mobile friendly. Phone users lose the menu, and the contact form relies on placeholders instead of labels. This website was rebuilt mobile first to show how those problems can be fixed.</p>
+    <figure>
+      <!-- Responsive image: the browser picks the 800 px or 1600 px file to match the screen -->
+      <img src="images/site-widths-800.png"
+           srcset="images/site-widths-800.png 800w, images/site-widths-1600.png 1600w"
+           sizes="(min-width: 1000px) 920px, 100vw"
+           width="800" height="450"
+           alt="This site's Key Concepts page shown at phone, tablet, and desktop widths">
+      <figcaption>This website's Key Concepts page at phone, tablet, and desktop widths.</figcaption>
+    </figure>
     <h2>Key Terms</h2>
     <ul class="terms">
       <li>Semantic HTML</li><li>Utility classes</li><li>Flexbox</li><li>CSS Grid</li>
-      <li>Specificity</li><li>Responsive design</li><li>Accessibility</li>
+      <li>Specificity</li><li>Responsive design</li><li>Media queries</li><li>Mobile first</li><li>Accessibility</li>
     </ul>
     <h2>Table of Contents</h2>
     <ol class="toc">
-      <li><a href="html-structure.html">HTML Structure</a> - semantic elements and the contact form</li>
-      <li><a href="css-layout.html">CSS &amp; Layout</a> - utility classes, selectors, Grid, and responsiveness</li>
-      <li><a href="key-concepts.html">Key Concepts</a> - six ideas explained</li>
-      <li><a href="references.html">References and Resources</a> - sources and learning links</li>
-      <li><a href="quiz.html">Quiz</a> - a timed, ten-question self-assessment</li>
-      <li><a href="about.html">About</a> - the author and this project</li>
+      <li><a href="html-structure.html">HTML Structure</a>: semantic elements, the contact form, and an accessibility review</li>
+      <li><a href="css-layout.html">CSS &amp; Layout</a>: utility classes, the cascade, Flexbox, and Grid</li>
+      <li><a href="responsive-design.html">Responsive Design</a>: how the template behaves on phones, and how this site was made mobile friendly</li>
+      <li><a href="key-concepts.html">Key Concepts</a>: nine ideas explained</li>
+      <li><a href="references.html">References and Resources</a>: sources and learning links</li>
+      <li><a href="quiz.html">Quiz</a>: a timed, ten-question self-assessment</li>
+      <li><a href="about.html">About</a>: the author and this project</li>
     </ol>
   </main>
   <!-- Required class-project note -->
